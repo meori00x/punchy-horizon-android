@@ -1228,6 +1228,7 @@ mod tests {
             ("punchy.dig.pickaxe.start", 0.2, false),
             ("punchy.dig.pickaxe.loop", 0.4, true),
             ("punchy.dig.pickaxe.end", 0.2, false),
+            ("punchy.base.idle", 1.0, true),
         ]);
         let pickaxe = HandView {
             item: Some("minecraft:diamond_pickaxe"),

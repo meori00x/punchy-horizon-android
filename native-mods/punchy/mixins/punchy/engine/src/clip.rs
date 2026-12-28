@@ -284,7 +284,11 @@ impl Clip {
         }
         let mut weight: f32 = 1.0;
         if self.blend_in > 0.0 {
-            weight = weight.min((t / self.blend_in).clamp(0.0, 1.0));
+            // Past the fade the clip is at full weight. At `t` 0 it still has
+            // its first keyframe to show, so it counts as playing from the
+            // start rather than fading up from nothing — that keyframe *is*
+            // the pose the animation begins in.
+            weight = weight.min((t.max(1e-4) / self.blend_in).clamp(0.0, 1.0));
         }
         if self.blend_out > 0.0 {
             weight = weight.min(((self.length - t) / self.blend_out).clamp(0.0, 1.0));
@@ -550,7 +554,9 @@ mod tests {
             }"#,
         );
         let near = |a: f32, b: f32| (a - b).abs() < 1e-4;
-        assert!(near(clip.weight(0.0), 0.0));
+        // At t 0 the clip is already showing its first keyframe, which the
+        // fade-in must not hide.
+        assert!(clip.weight(0.0) > 0.0);
         assert!(near(clip.weight(0.1), 0.5));
         assert!(near(clip.weight(0.5), 1.0));
         assert!(near(clip.weight(0.9), 0.5));

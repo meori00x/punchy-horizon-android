@@ -64,7 +64,13 @@ impl Ease {
                     1.0 - (-2.0 * t + 2.0).powi(2) / 2.0
                 }
             }
-            Ease::Step => 0.0,
+            Ease::Step => {
+                if t >= 1.0 {
+                    1.0
+                } else {
+                    0.0
+                }
+            }
         }
     }
 }

@@ -267,9 +267,19 @@ impl Settings {
 
     /// Keeps every number inside what a clip may be pushed to.
     pub fn clamp(&mut self) {
-        self.intensity = self.intensity.clamp(0.0, 2.0);
-        self.speed = self.speed.clamp(0.25, 3.0);
-        self.scale = self.scale.clamp(0.5, 2.0);
+        // `f32::clamp` lets NaN through: both of its comparisons are false,
+        // so NaN is returned untouched, and a stored `NaN` would then ride
+        // into every pose. Fall back to the default instead.
+        fn keep(value: f32, low: f32, high: f32, fallback: f32) -> f32 {
+            if value.is_finite() {
+                value.clamp(low, high)
+            } else {
+                fallback
+            }
+        }
+        self.intensity = keep(self.intensity, 0.0, 2.0, 1.0);
+        self.speed = keep(self.speed, 0.25, 3.0, 1.0);
+        self.scale = keep(self.scale, 0.5, 2.0, 1.0);
         if !Settings::PRESETS.contains(&self.hand_preset.as_str()) {
             self.hand_preset = "centre".to_owned();
         }
@@ -296,8 +306,13 @@ impl Settings {
         }
         match kind {
             crate::Kind::Empty => true,
-            crate::Kind::Sword | crate::Kind::Axe | crate::Kind::Pickaxe | crate::Kind::Shovel
-            | crate::Kind::Hoe | crate::Kind::Shears => self.attack,
+            // A tool's *kind* decides what the hand does with it — swinging
+            // it, or working a block with it. `dig` is the switch for the
+            // latter, `attack` for the former.
+            crate::Kind::Pickaxe | crate::Kind::Shovel | crate::Kind::Hoe | crate::Kind::Shears => {
+                self.attack && self.dig
+            }
+            crate::Kind::Sword | crate::Kind::Axe => self.attack,
             crate::Kind::Bow | crate::Kind::Crossbow | crate::Kind::Trident | crate::Kind::Spear => {
                 self.ranged
             }

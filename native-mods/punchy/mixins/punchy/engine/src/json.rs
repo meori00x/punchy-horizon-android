@@ -422,7 +422,7 @@ mod tests {
 
     #[test]
     fn reads_escapes_and_unicode() {
-        let doc = parse(r#""a\nb\u00e9c\""#).unwrap();
+        let doc = parse("\"a\\nb\\u00e9c\\\"\"").unwrap();
         assert_eq!(doc.as_str(), Some("a\nbé\""));
     }
 

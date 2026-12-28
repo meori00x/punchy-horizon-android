@@ -28,7 +28,7 @@ impl PackSet {
     /// `clips` map of several. Returns how many clips it added or replaced.
     pub fn add(&mut self, file: &str, bytes: &[u8]) -> Result<usize, String> {
         let json = parse_bytes(bytes).map_err(|err| format!("{file}: {err}"))?;
-        match json {
+        match &json {
             Json::Obj(fields) if fields.iter().any(|(k, _)| k == "clips") => {
                 let clips = json
                     .get("clips")
@@ -48,7 +48,7 @@ impl PackSet {
                     .and_then(Json::as_str)
                     .map(str::to_owned)
                     .unwrap_or_else(|| id_from_file(file));
-                let clip = Clip::parse(&id, &other).map_err(|err| format!("{file}: {err}"))?;
+                let clip = Clip::parse(&id, other).map_err(|err| format!("{file}: {err}"))?;
                 self.put(clip);
                 Ok(1)
             }

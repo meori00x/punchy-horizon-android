@@ -590,8 +590,10 @@ impl Engine {
         }
         match self.keys.iter().find(|key| key.name == name) {
             Some(key) => {
-                if pressed && let Some(clip) = &key.clip {
-                    self.start(Action::Pack { clip: clip.clone() });
+                if pressed {
+                    if let Some(clip) = &key.clip {
+                        self.start(Action::Pack { clip: clip.clone() });
+                    }
                 }
                 true
             }
@@ -799,7 +801,7 @@ impl Engine {
             if self.state.was_mining {
                 let stem = match &self.state.action {
                     Some(Action::Dig { stem, .. }) => stem.clone(),
-                    None => self.held_stem(frame, Hand::Main),
+                    _ => self.held_stem(frame, Hand::Main),
                 };
                 self.start(Action::Dig {
                     stem,
@@ -1489,7 +1491,7 @@ mod tests {
 
     #[test]
     fn an_item_table_gives_the_use_animation() {
-        let mut engine = Engine::new(&[], br#"{"use_animation": {"minecraft:honey_bottle": "drink"}}"#);
+        let engine = Engine::new(&[], br#"{"use_animation": {"minecraft:honey_bottle": "drink"}}"#);
         assert_eq!(
             engine.use_animation("minecraft:honey_bottle"),
             Some(UseAnim::Drink)

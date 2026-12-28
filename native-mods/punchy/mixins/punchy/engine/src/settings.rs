@@ -435,13 +435,16 @@ impl Control {
             },
             Control::Choice {
                 options, set, ..
-            } => match options.iter().find(|option| *option == value) {
-                Some(option) => {
-                    set(settings, option);
-                    Ok(())
+            } => {
+                let options: &[&'static str] = options;
+                match options.iter().find(|option| *option == value) {
+                    Some(option) => {
+                        set(settings, option);
+                        Ok(())
+                    }
+                    None => Err(format!("`{value}` is not one of {}", options.join(", "))),
                 }
-                None => Err(format!("`{value}` is not one of {}", options.join(", "))),
-            },
+            }
         }
     }
 
@@ -453,7 +456,9 @@ impl Control {
                 options,
                 current,
                 set,
+                ..
             } => {
+                let options: &[&'static str] = options;
                 let now = current(settings);
                 let at = options
                     .iter()

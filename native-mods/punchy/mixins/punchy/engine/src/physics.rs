@@ -215,7 +215,7 @@ mod tests {
     #[test]
     fn a_spring_overshoots_a_little_then_settles() {
         let mut spring = Spring::new();
-        let mut peak = 0.0;
+        let mut peak: f32 = 0.0;
         for _ in 0..200 {
             peak = peak.max(spring.step(1.0 / 60.0, 10.0, 90.0, 9.0, 34.0));
         }

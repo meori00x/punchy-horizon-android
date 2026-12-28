@@ -56,7 +56,7 @@ pub struct Key {
 }
 
 /// A channel of keyframes over time.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Channel {
     keys: Vec<Key>,
     default: [f32; 3],
@@ -285,7 +285,7 @@ impl Clip {
         if self.looping {
             return 1.0;
         }
-        let mut weight = 1.0;
+        let mut weight: f32 = 1.0;
         if self.blend_in > 0.0 {
             weight = weight.min((t / self.blend_in).clamp(0.0, 1.0));
         }

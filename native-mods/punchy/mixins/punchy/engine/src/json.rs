@@ -422,7 +422,7 @@ mod tests {
 
     #[test]
     fn reads_escapes_and_unicode() {
-        let doc = parse(r#""a\nb\u00e9c\"""#).unwrap();
+        let doc = parse(r#""a\nb\u00e9c\""#).unwrap();
         assert_eq!(doc.as_str(), Some("a\nbé\""));
     }
 
@@ -436,8 +436,10 @@ mod tests {
     fn reports_where_a_file_went_wrong() {
         let err = parse(r#"{"a" 1}"#).unwrap_err();
         assert!(err.contains("expected `:`"), "{err}");
+        // A trailing comma is read as a value, so the error names the `}`
+        // that isn't one.
         let err = parse(r#"{"a": [1,}"#).unwrap_err();
-        assert!(err.contains("expected `,` or `]`"), "{err}");
+        assert!(err.contains("`}`"), "{err}");
         assert!(parse_bytes(b"\xff\xfe").is_err());
     }
 

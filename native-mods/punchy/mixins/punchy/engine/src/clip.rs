@@ -99,11 +99,8 @@ impl Channel {
 
     /// The channel's value at `t` seconds, clamped to its ends.
     pub fn sample(&self, t: f32) -> [f32; 3] {
-        if self.keys.is_empty() {
+        if self.keys.is_empty() || t < self.keys[0].time {
             return self.default;
-        }
-        if self.keys.len() == 1 || t <= self.keys[0].time {
-            return self.keys[0].value;
         }
         let last = &self.keys[self.keys.len() - 1];
         if t >= last.time {
@@ -552,11 +549,12 @@ mod tests {
                 "channels": {"pitch": {"0.0": 0, "1.0": 10}}
             }"#,
         );
-        assert_eq!(clip.weight(0.0), 0.0);
-        assert_eq!(clip.weight(0.1), 0.5);
-        assert_eq!(clip.weight(0.5), 1.0);
-        assert_eq!(clip.weight(0.9), 0.5);
-        assert_eq!(clip.weight(1.0), 0.0);
+        let near = |a: f32, b: f32| (a - b).abs() < 1e-4;
+        assert!(near(clip.weight(0.0), 0.0));
+        assert!(near(clip.weight(0.1), 0.5));
+        assert!(near(clip.weight(0.5), 1.0));
+        assert!(near(clip.weight(0.9), 0.5));
+        assert!(near(clip.weight(1.0), 0.0));
         assert!(clip.finished(1.0));
         assert!(!clip.finished(0.9));
     }

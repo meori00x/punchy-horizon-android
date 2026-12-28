@@ -84,10 +84,30 @@ pub struct Motion {
 
 impl Motion {
     /// A player standing still on the ground.
+    ///
+    /// This is written out in full rather than with `..Motion::default()`,
+    /// because `Default` is defined in terms of it: the two would call each
+    /// other forever.
     pub fn standing() -> Motion {
         Motion {
+            speed: 0.0,
+            vertical: 0.0,
+            lateral: 0.0,
+            sprinting: false,
+            sneaking: false,
             on_ground: true,
-            ..Motion::default()
+            falling: false,
+            fall_distance: 0.0,
+            swimming: false,
+            climbing: false,
+            gliding: false,
+            spinning: false,
+            riding: false,
+            dead: false,
+            yaw: 0.0,
+            pitch: 0.0,
+            yaw_rate: 0.0,
+            pitch_rate: 0.0,
         }
     }
 }

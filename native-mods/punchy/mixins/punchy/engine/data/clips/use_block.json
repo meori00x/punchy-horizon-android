@@ -1,0 +1,14 @@
+{
+  "id": "punchy.use.block",
+  "length": 0.9,
+  "loop": true,
+  "blend_in": 0.08,
+  "blend_out": 0.12,
+  "hand": "off",
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.150": {"value": [0.02, 0.06, 0.03], "ease": "out"}, "0.600": [0.02, 0.06, 0.03], "0.900": {"value": [0, 0, 0], "ease": "in"}},
+    "pitch": {"0.000": 0, "0.150": {"value": -18, "ease": "out"}, "0.600": -18, "0.900": {"value": 0, "ease": "in"}},
+    "yaw": {"0.000": 0, "0.150": {"value": 14, "ease": "out"}, "0.600": 14, "0.900": {"value": 0, "ease": "in"}},
+    "roll": {"0.000": 0, "0.150": {"value": 10, "ease": "out"}, "0.600": 10, "0.900": {"value": 0, "ease": "in"}}
+  }
+}

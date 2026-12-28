@@ -1,0 +1,152 @@
+{
+  "_comment": "What each item is, and how a held item should be animated. A pack may ship its own items.json; this is the table the mod ships.",
+  "blacklist": {
+    "items": []
+  },
+  "classes": {
+    "axe": {
+      "patterns": [
+        "minecraft:*_axe"
+      ]
+    },
+    "block": {
+      "patterns": [
+        "minecraft:*_block",
+        "minecraft:*_stairs",
+        "minecraft:*_slab",
+        "minecraft:*_log",
+        "minecraft:*_planks",
+        "minecraft:*_leaves",
+        "minecraft:*_ore",
+        "minecraft:*_wool",
+        "minecraft:*_terracotta",
+        "minecraft:*_concrete",
+        "minecraft:*_glass",
+        "minecraft:*_pane",
+        "minecraft:*_fence",
+        "minecraft:*_door",
+        "minecraft:*_button",
+        "minecraft:*_pressure_plate",
+        "minecraft:*_torch",
+        "minecraft:*_sapling"
+      ]
+    },
+    "bow": {
+      "patterns": [
+        "minecraft:bow"
+      ]
+    },
+    "crossbow": {
+      "patterns": [
+        "minecraft:crossbow"
+      ]
+    },
+    "drink": {
+      "patterns": [
+        "minecraft:milk_bucket",
+        "minecraft:honey_bottle"
+      ]
+    },
+    "food": {
+      "patterns": [
+        "minecraft:apple",
+        "minecraft:bread",
+        "minecraft:cooked_*",
+        "minecraft:golden_apple",
+        "minecraft:melon_slice",
+        "minecraft:carrot",
+        "minecraft:potato",
+        "minecraft:beetroot",
+        "minecraft:beetroot_soup",
+        "minecraft:chorus_fruit",
+        "minecraft:spider_eye",
+        "minecraft:rotten_flesh",
+        "minecraft:chicken",
+        "minecraft:beef",
+        "minecraft:porkchop",
+        "minecraft:mutton",
+        "minecraft:rabbit",
+        "minecraft:cod",
+        "minecraft:salmon",
+        "minecraft:sweet_berries",
+        "minecraft:glow_berries",
+        "minecraft:dried_kelp",
+        "minecraft:enchanted_golden_apple",
+        "minecraft:cookie",
+        "minecraft:pumpkin_pie",
+        "minecraft:honey_bottle"
+      ]
+    },
+    "hoe": {
+      "patterns": [
+        "minecraft:*_hoe"
+      ]
+    },
+    "map": {
+      "patterns": [
+        "minecraft:filled_map",
+        "minecraft:map"
+      ]
+    },
+    "pickaxe": {
+      "patterns": [
+        "minecraft:*_pickaxe"
+      ]
+    },
+    "potion": {
+      "patterns": [
+        "minecraft:potion",
+        "minecraft:splash_potion",
+        "minecraft:lingering_potion"
+      ]
+    },
+    "shears": {
+      "patterns": [
+        "minecraft:shears",
+        "minecraft:brush"
+      ]
+    },
+    "shield": {
+      "patterns": [
+        "minecraft:shield"
+      ]
+    },
+    "shovel": {
+      "patterns": [
+        "minecraft:*_shovel"
+      ]
+    },
+    "spear": {
+      "patterns": [
+        "minecraft:*_spear"
+      ]
+    },
+    "swinging": {
+      "patterns": [
+        "minecraft:lantern",
+        "minecraft:soul_lantern",
+        "minecraft:torch",
+        "minecraft:soul_torch",
+        "minecraft:campfire",
+        "minecraft:soul_campfire",
+        "minecraft:end_rod",
+        "minecraft:chain",
+        "minecraft:amethyst_cluster"
+      ]
+    },
+    "sword": {
+      "patterns": [
+        "minecraft:*_sword"
+      ]
+    },
+    "trident": {
+      "patterns": [
+        "minecraft:trident"
+      ]
+    }
+  },
+  "use_animation": {
+    "minecraft:honey_bottle": "drink",
+    "minecraft:milk_bucket": "drink"
+  }
+}

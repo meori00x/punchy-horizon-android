@@ -1,0 +1,13 @@
+{
+  "id": "punchy.base.glide",
+  "length": 2,
+  "loop": true,
+  "blend_in": 0.2,
+  "blend_out": 0.2,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.500": {"value": [0.01, 0, 0], "ease": "in_out"}, "1.000": {"value": [0, -0.006, 0], "ease": "in_out"}, "1.500": {"value": [-0.01, 0, 0], "ease": "in_out"}, "2.000": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.500": {"value": 3, "ease": "in_out"}, "1.500": {"value": 2, "ease": "in_out"}, "2.000": {"value": 0, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.500": {"value": 5, "ease": "in_out"}, "1.500": {"value": -5, "ease": "in_out"}, "2.000": {"value": 0, "ease": "in_out"}},
+    "roll": {"0.000": 0, "0.500": {"value": 3, "ease": "in_out"}, "1.500": {"value": -3, "ease": "in_out"}, "2.000": {"value": 0, "ease": "in_out"}}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "punchy.inspect.sword",
+  "length": 2.4,
+  "loop": true,
+  "blend_in": 0.2,
+  "blend_out": 0.2,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.300": {"value": [0.02, 0.03, 0.03], "ease": "in_out"}, "2.100": {"value": [0.02, 0.03, 0.03], "ease": "in_out"}, "2.400": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.300": {"value": -12, "ease": "in_out"}, "1.200": {"value": -16, "ease": "in_out"}, "2.100": {"value": -12, "ease": "in_out"}, "2.400": {"value": 0, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.600": {"value": 26, "ease": "in_out"}, "1.800": {"value": 15.6, "ease": "in_out"}, "2.400": {"value": 0, "ease": "in_out"}},
+    "roll": {"0.000": 0, "0.600": {"value": -10, "ease": "in_out"}, "1.800": {"value": -5, "ease": "in_out"}, "2.400": {"value": 0, "ease": "in_out"}}
+  }
+}

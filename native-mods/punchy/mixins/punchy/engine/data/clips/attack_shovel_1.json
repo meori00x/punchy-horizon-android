@@ -1,0 +1,13 @@
+{
+  "id": "punchy.attack.shovel.1",
+  "length": 0.34,
+  "loop": false,
+  "blend_in": 0.04,
+  "blend_out": 0.06,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.068": {"value": [0.02, -0.07, -0.04], "ease": "out"}, "0.153": {"value": [0, 0.1, -0.13], "ease": "in"}, "0.255": {"value": [0, 0.035, -0.0455], "ease": "in_out"}, "0.340": {"value": [0, 0, 0], "ease": "out"}},
+    "pitch": {"0.000": 20, "0.068": {"value": 20, "ease": "out"}, "0.153": {"value": -28, "ease": "in"}, "0.255": {"value": -9.799999999999999, "ease": "in_out"}, "0.340": {"value": 0, "ease": "out"}},
+    "yaw": {"0.000": -8, "0.068": {"value": -8, "ease": "out"}, "0.153": {"value": 6, "ease": "in"}, "0.255": {"value": 2.0999999999999996, "ease": "in_out"}, "0.340": {"value": 0, "ease": "out"}},
+    "roll": {"0.000": -8, "0.068": {"value": -8, "ease": "out"}, "0.153": {"value": 8, "ease": "in"}, "0.255": {"value": 2.8, "ease": "in_out"}, "0.340": {"value": 0, "ease": "out"}}
+  }
+}

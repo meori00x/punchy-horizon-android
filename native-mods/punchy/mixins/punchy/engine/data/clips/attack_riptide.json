@@ -1,0 +1,13 @@
+{
+  "id": "punchy.attack.riptide",
+  "length": 0.6,
+  "loop": false,
+  "blend_in": 0.06,
+  "blend_out": 0.1,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.200": {"value": [0, 0.04, -0.06], "ease": "in_out"}, "0.400": {"value": [0, 0, -0.02], "ease": "in_out"}, "0.600": {"value": [0, 0, 0], "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.600": {"value": 360, "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.300": {"value": -10, "ease": "in_out"}, "0.600": {"value": 0, "ease": "in_out"}},
+    "roll": {"0.000": 0, "0.300": {"value": 14, "ease": "in_out"}, "0.600": {"value": 0, "ease": "in_out"}}
+  }
+}

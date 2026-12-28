@@ -1,0 +1,13 @@
+{
+  "id": "punchy.base.swim",
+  "length": 1.6,
+  "loop": true,
+  "blend_in": 0.2,
+  "blend_out": 0.2,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.400": {"value": [0.01, 0.01, -0.01], "ease": "in_out"}, "0.800": {"value": [0, 0, -0.012], "ease": "in_out"}, "1.200": {"value": [-0.01, 0.01, -0.01], "ease": "in_out"}, "1.600": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.400": {"value": -4, "ease": "in_out"}, "0.800": {"value": 0, "ease": "in_out"}, "1.200": {"value": -4, "ease": "in_out"}, "1.600": {"value": 0, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.400": {"value": 4, "ease": "in_out"}, "1.200": {"value": -4, "ease": "in_out"}, "1.600": {"value": 0, "ease": "in_out"}},
+    "roll": {"0.000": 0, "0.400": {"value": 3, "ease": "in_out"}, "1.200": {"value": -3, "ease": "in_out"}, "1.600": {"value": 0, "ease": "in_out"}}
+  }
+}

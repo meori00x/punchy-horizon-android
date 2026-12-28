@@ -1,0 +1,13 @@
+{
+  "id": "punchy.dig.axe.end",
+  "length": 0.26,
+  "loop": false,
+  "blend_in": 0.04,
+  "blend_out": 0.08,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.052": {"value": [-0.1, -0.05, -0.12], "ease": "out"}, "0.117": {"value": [0.12, 0.03, -0.02], "ease": "in"}, "0.195": {"value": [0, 0, 0], "ease": "in_out"}, "0.260": {"value": [0, 0, 0], "ease": "out"}},
+    "pitch": {"0.000": 20, "0.052": {"value": 20, "ease": "out"}, "0.117": {"value": -30, "ease": "in"}, "0.195": {"value": 0, "ease": "in_out"}, "0.260": {"value": 0, "ease": "out"}},
+    "yaw": {"0.000": 28, "0.052": {"value": 28, "ease": "out"}, "0.117": {"value": -22, "ease": "in"}, "0.195": {"value": 0, "ease": "in_out"}, "0.260": {"value": 0, "ease": "out"}},
+    "roll": {"0.000": 20, "0.052": {"value": 20, "ease": "out"}, "0.117": {"value": 16, "ease": "in"}, "0.195": {"value": 0, "ease": "in_out"}, "0.260": {"value": 0, "ease": "out"}}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "punchy.base.idle",
+  "length": 3.2,
+  "loop": true,
+  "blend_in": 0.2,
+  "blend_out": 0.2,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.800": {"value": [0.004, 0.008, 0], "ease": "in_out"}, "1.600": {"value": [0, 0, 0], "ease": "in_out"}, "2.400": {"value": [-0.004, 0.006, 0], "ease": "in_out"}, "3.200": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.800": {"value": -1.4, "ease": "in_out"}, "1.600": {"value": 0, "ease": "in_out"}, "2.400": {"value": -1, "ease": "in_out"}, "3.200": {"value": 0, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "1.600": {"value": 1.6, "ease": "in_out"}, "3.200": {"value": 0, "ease": "in_out"}},
+    "roll": {"0.000": 0, "0.800": {"value": 1, "ease": "in_out"}, "2.400": {"value": -1, "ease": "in_out"}, "3.200": {"value": 0, "ease": "in_out"}}
+  }
+}

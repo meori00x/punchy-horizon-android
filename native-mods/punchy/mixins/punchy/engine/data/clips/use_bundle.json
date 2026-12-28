@@ -1,0 +1,12 @@
+{
+  "id": "punchy.use.bundle",
+  "length": 1,
+  "loop": true,
+  "blend_in": 0.1,
+  "blend_out": 0.1,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.250": {"value": [0.02, 0.04, 0.04], "ease": "in_out"}, "0.750": [0.02, 0.04, 0.04], "1.000": {"value": [0, 0, 0], "ease": "in"}},
+    "pitch": {"0.000": 0, "0.250": {"value": -14, "ease": "in_out"}, "0.750": -14, "1.000": {"value": 0, "ease": "in"}},
+    "yaw": {"0.000": 0, "0.250": {"value": 20, "ease": "in_out"}, "0.750": 20, "1.000": {"value": 0, "ease": "in"}}
+  }
+}

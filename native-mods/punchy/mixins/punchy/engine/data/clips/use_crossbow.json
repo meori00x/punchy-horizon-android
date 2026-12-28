@@ -1,0 +1,13 @@
+{
+  "id": "punchy.use.crossbow",
+  "length": 1.2,
+  "loop": true,
+  "blend_in": 0.1,
+  "blend_out": 0.1,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.200": {"value": [0.04, 0.03, 0.06], "ease": "in_out"}, "0.800": [0.04, 0.03, 0.06], "1.200": {"value": [0, 0, 0], "ease": "in"}},
+    "pitch": {"0.000": 0, "0.200": {"value": -12, "ease": "in_out"}, "0.800": -12, "1.200": {"value": 0, "ease": "in"}},
+    "yaw": {"0.000": 0, "0.200": {"value": 18, "ease": "in_out"}, "0.800": 18, "1.200": {"value": 0, "ease": "in"}},
+    "roll": {"0.000": 0, "0.200": {"value": 6, "ease": "in_out"}, "0.800": 6, "1.200": {"value": 0, "ease": "in"}}
+  }
+}

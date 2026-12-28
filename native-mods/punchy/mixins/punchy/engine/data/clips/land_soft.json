@@ -1,0 +1,13 @@
+{
+  "id": "punchy.land.soft",
+  "length": 0.28,
+  "loop": false,
+  "blend_in": 0.04,
+  "blend_out": 0.1,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.056": {"value": [0, 0, 0], "ease": "out"}, "0.126": {"value": [0, -0.05, 0], "ease": "in"}, "0.210": {"value": [0, -0.01, 0], "ease": "in_out"}, "0.280": {"value": [0, 0, 0], "ease": "out"}},
+    "pitch": {"0.000": 0, "0.056": {"value": 0, "ease": "out"}, "0.126": {"value": 12, "ease": "in"}, "0.210": {"value": 2, "ease": "in_out"}, "0.280": {"value": 0, "ease": "out"}},
+    "yaw": {"0.000": 0, "0.056": {"value": 0, "ease": "out"}, "0.126": {"value": 0, "ease": "in"}, "0.210": {"value": 0, "ease": "in_out"}, "0.280": {"value": 0, "ease": "out"}},
+    "roll": {"0.000": 0, "0.056": {"value": 0, "ease": "out"}, "0.126": {"value": 0, "ease": "in"}, "0.210": {"value": 0, "ease": "in_out"}, "0.280": {"value": 0, "ease": "out"}}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "punchy.use.horn",
+  "length": 1,
+  "loop": true,
+  "blend_in": 0.1,
+  "blend_out": 0.1,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.200": {"value": [0.02, 0.14, 0.08], "ease": "in_out"}, "0.600": [0.02, 0.14, 0.08], "1.000": {"value": [0, 0, 0], "ease": "in"}},
+    "pitch": {"0.000": 0, "0.200": {"value": -30, "ease": "in_out"}, "0.600": -30, "1.000": {"value": 0, "ease": "in"}},
+    "yaw": {"0.000": 0, "0.200": {"value": -8, "ease": "in_out"}, "0.400": {"value": -10, "ease": "in_out"}, "0.600": {"value": -6, "ease": "in_out"}, "1.000": {"value": 0, "ease": "in"}}
+  }
+}

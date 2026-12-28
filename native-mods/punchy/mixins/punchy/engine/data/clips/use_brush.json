@@ -1,0 +1,12 @@
+{
+  "id": "punchy.use.brush",
+  "length": 0.8,
+  "loop": true,
+  "blend_in": 0.08,
+  "blend_out": 0.08,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.200": {"value": [0.05, -0.02, -0.06], "ease": "in_out"}, "0.500": {"value": [-0.05, -0.02, -0.06], "ease": "in_out"}, "0.800": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.200": {"value": 10, "ease": "in_out"}, "0.500": {"value": 10, "ease": "in_out"}, "0.800": {"value": 0, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.200": {"value": 8, "ease": "in_out"}, "0.500": {"value": -8, "ease": "in_out"}, "0.800": {"value": 0, "ease": "in_out"}}
+  }
+}

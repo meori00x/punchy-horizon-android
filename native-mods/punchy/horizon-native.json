@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "punchy",
+  "version": "0.1.0",
+  "game": "26.3",
+  "horizon": "23ac68502adcbf2066f3352340197d4a7b602a27",
+  "mixins": "4b21053b491513f3991272cca1898e39889de06c",
+  "hooks": 369
+}

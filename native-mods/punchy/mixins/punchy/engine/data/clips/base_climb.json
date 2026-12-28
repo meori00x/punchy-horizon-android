@@ -1,0 +1,12 @@
+{
+  "id": "punchy.base.climb",
+  "length": 1.2,
+  "loop": true,
+  "blend_in": 0.16,
+  "blend_out": 0.16,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.300": {"value": [0, 0.05, -0.01], "ease": "in_out"}, "0.600": {"value": [0, 0, 0], "ease": "in_out"}, "0.900": {"value": [0, 0.05, -0.01], "ease": "in_out"}, "1.200": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.300": {"value": -14, "ease": "in_out"}, "0.600": {"value": 0, "ease": "in_out"}, "0.900": {"value": -14, "ease": "in_out"}, "1.200": {"value": 0, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.300": {"value": 2, "ease": "in_out"}, "0.900": {"value": -2, "ease": "in_out"}, "1.200": {"value": 0, "ease": "in_out"}}
+  }
+}

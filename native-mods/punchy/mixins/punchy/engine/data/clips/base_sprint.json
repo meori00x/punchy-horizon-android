@@ -1,0 +1,13 @@
+{
+  "id": "punchy.base.sprint",
+  "length": 0.6,
+  "loop": true,
+  "blend_in": 0.16,
+  "blend_out": 0.16,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.150": {"value": [0.02, -0.02, -0.01], "ease": "in_out"}, "0.300": {"value": [0, 0.004, -0.012], "ease": "in_out"}, "0.450": {"value": [-0.02, -0.02, -0.01], "ease": "in_out"}, "0.600": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": -4, "0.150": {"value": 8, "ease": "in_out"}, "0.300": {"value": 2, "ease": "in_out"}, "0.450": {"value": 7, "ease": "in_out"}, "0.600": {"value": -4, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.150": {"value": 5, "ease": "in_out"}, "0.450": {"value": -5, "ease": "in_out"}, "0.600": {"value": 0, "ease": "in_out"}},
+    "roll": {"0.000": -2, "0.150": {"value": -4, "ease": "in_out"}, "0.450": {"value": 4, "ease": "in_out"}, "0.600": {"value": -2, "ease": "in_out"}}
+  }
+}

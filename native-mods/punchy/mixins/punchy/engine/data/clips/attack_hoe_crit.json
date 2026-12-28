@@ -1,0 +1,14 @@
+{
+  "id": "punchy.attack.hoe.crit",
+  "length": 0.42,
+  "loop": false,
+  "blend_in": 0.04,
+  "blend_out": 0.1,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.084": {"value": [0.048, 0.096, -0.036], "ease": "out"}, "0.189": {"value": [-0.024, -0.12, -0.165], "ease": "in"}, "0.315": {"value": [-0.0096, -0.048, -0.066], "ease": "in_out"}, "0.420": {"value": [0, 0, 0], "ease": "out"}},
+    "pitch": {"0.000": -41.4, "0.084": {"value": -41.4, "ease": "out"}, "0.189": {"value": 36, "ease": "in"}, "0.315": {"value": 14.4, "ease": "in_out"}, "0.420": {"value": 0, "ease": "out"}},
+    "yaw": {"0.000": -11.5, "0.084": {"value": -11.5, "ease": "out"}, "0.189": {"value": 9.6, "ease": "in"}, "0.315": {"value": 3.84, "ease": "in_out"}, "0.420": {"value": 0, "ease": "out"}},
+    "roll": {"0.000": 9.2, "0.084": {"value": 9.2, "ease": "out"}, "0.189": {"value": -7.199999999999999, "ease": "in"}, "0.315": {"value": -2.88, "ease": "in_out"}, "0.420": {"value": 0, "ease": "out"}},
+    "scale": {"0.000": 1, "0.189": {"value": 1.05, "ease": "in"}, "0.420": {"value": 1, "ease": "out"}}
+  }
+}

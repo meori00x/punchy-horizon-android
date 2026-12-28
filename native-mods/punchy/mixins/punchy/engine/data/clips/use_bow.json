@@ -1,0 +1,13 @@
+{
+  "id": "punchy.use.bow",
+  "length": 1.1,
+  "loop": true,
+  "blend_in": 0.1,
+  "blend_out": 0.1,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.250": {"value": [-0.02, 0.02, 0.1], "ease": "in_out"}, "0.700": [-0.02, 0.02, 0.1], "1.100": {"value": [0, 0, 0], "ease": "in"}},
+    "pitch": {"0.000": 0, "0.250": {"value": -8, "ease": "in_out"}, "0.700": -8, "1.100": {"value": 0, "ease": "in"}},
+    "yaw": {"0.000": 0, "0.250": {"value": -12, "ease": "in_out"}, "0.700": -12, "1.100": {"value": 0, "ease": "in"}},
+    "roll": {"0.000": 0, "0.250": {"value": -4, "ease": "in_out"}, "0.700": -4, "1.100": {"value": 0, "ease": "in"}}
+  }
+}

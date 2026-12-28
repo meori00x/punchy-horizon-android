@@ -1,0 +1,13 @@
+{
+  "id": "punchy.base.walk",
+  "length": 0.9,
+  "loop": true,
+  "blend_in": 0.16,
+  "blend_out": 0.16,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.225": {"value": [0.012, -0.012, 0], "ease": "in_out"}, "0.450": {"value": [0, 0, 0], "ease": "in_out"}, "0.675": {"value": [-0.012, -0.012, 0], "ease": "in_out"}, "0.900": {"value": [0, 0, 0], "ease": "in_out"}},
+    "pitch": {"0.000": 0, "0.225": {"value": 5, "ease": "in_out"}, "0.450": {"value": 0, "ease": "in_out"}, "0.675": {"value": 4, "ease": "in_out"}, "0.900": {"value": 0, "ease": "in_out"}},
+    "yaw": {"0.000": 0, "0.225": {"value": 3, "ease": "in_out"}, "0.675": {"value": -3, "ease": "in_out"}, "0.900": {"value": 0, "ease": "in_out"}},
+    "roll": {"0.000": 0, "0.225": {"value": -2, "ease": "in_out"}, "0.675": {"value": 2, "ease": "in_out"}, "0.900": {"value": 0, "ease": "in_out"}}
+  }
+}

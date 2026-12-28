@@ -1,0 +1,18 @@
+[package]
+name = "punchy-engine"
+version = "0.1.0"
+edition = "2021"
+description = "First-person hand animation engine for Punchy Horizon, a Horizon Android native mod"
+license = "MIT"
+publish = false
+
+# No dependencies on purpose. A bundle crate may only name registry crates that
+# are already in Horizon's Cargo.lock (horizon-mixins refuses anything else),
+# and every dependency is a version Horizon has to keep. The engine needs a
+# JSON reader, some trigonometry and a state machine: all of it is small enough
+# to be this mod's own code, which also keeps the Android build service's job
+# to a single extra crate with nothing to fetch.
+
+[lib]
+name = "punchy_engine"
+path = "src/lib.rs"

@@ -1,0 +1,13 @@
+{
+  "id": "punchy.attack.shears.2",
+  "length": 0.328,
+  "loop": false,
+  "blend_in": 0.04,
+  "blend_out": 0.06,
+  "channels": {
+    "offset": {"0.000": [0, 0, 0], "0.066": {"value": [-0.05, 0, -0.01], "ease": "out"}, "0.148": {"value": [0.05, -0.01, -0.07], "ease": "in"}, "0.246": {"value": [0.0175, -0.0035, -0.0245], "ease": "in_out"}, "0.328": {"value": [0, 0, 0], "ease": "out"}},
+    "pitch": {"0.000": 10, "0.066": {"value": 10, "ease": "out"}, "0.148": {"value": -10, "ease": "in"}, "0.246": {"value": -3.5, "ease": "in_out"}, "0.328": {"value": 0, "ease": "out"}},
+    "yaw": {"0.000": 12, "0.066": {"value": 12, "ease": "out"}, "0.148": {"value": -14, "ease": "in"}, "0.246": {"value": -4.8999999999999995, "ease": "in_out"}, "0.328": {"value": 0, "ease": "out"}},
+    "roll": {"0.000": 8, "0.066": {"value": 8, "ease": "out"}, "0.148": {"value": -8, "ease": "in"}, "0.246": {"value": -2.8, "ease": "in_out"}, "0.328": {"value": 0, "ease": "out"}}
+  }
+}

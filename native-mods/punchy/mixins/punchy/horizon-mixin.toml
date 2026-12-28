@@ -1,0 +1,164 @@
+[mod]
+id = "punchy"
+version = "0.1.0"
+# Above the default 0, so Punchy!'s settings page and key handling run before
+# another mod's at the same hook point. Nothing else needs to be ordered
+# against it.
+priority = 100
+
+# The engine: the whole of Punchy!'s animation behaviour — clips, the state
+# machine that picks one, the pendulum a lantern swings on, the settings and
+# the pack layering — with nothing of Minecraft in it. It is staged as
+# `native-crates/punchy/engine/` and added to horizon-client's dependencies,
+# so the helpers below call it as `punchy_engine::…`. It has no dependencies of
+# its own, which is what lets it build against the prebuilt SDK: a bundle's
+# crate may only name crates Horizon's own Cargo.lock already has.
+[[crate]]
+id = "engine"
+path = "engine"
+
+# The glue: one module, injected into the game's own module so that it can
+# read the game's fields — the player's motion, the inventory, the swing, the
+# mining and use state — and turn them into a frame for the engine.
+[[module]]
+id = "glue"
+file = "crates/horizon-client/src/game.rs"
+name = "punchy"
+source = "punchy.rs"
+
+# ---------------------------------------------------------------------------
+# Hook points
+#
+# These are the catalog's own names (`native-hooks.json`), so a Horizon that
+# moves the function they name still builds this bundle.
+# ---------------------------------------------------------------------------
+
+# Options > Mods' row for the mod.
+[[injection]]
+id = "listed"
+hook = "mods"
+hook_version = 1
+kind = "HEAD"
+helper = "listed.rs"
+bindings = [
+  { name = "mods", ty = "&mut Vec<crate::mod_api::NativeMod>", value = "&mut *mods" },
+]
+
+# The mod's settings page: one button per setting.
+[[injection]]
+id = "page"
+hook = "settings"
+hook_version = 1
+kind = "HEAD"
+helper = "page.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "mod_id", ty = "&str", value = "mod_id" },
+  { name = "buttons", ty = "&mut Vec<String>", value = "&mut *buttons" },
+]
+
+# A click on one of those buttons.
+[[injection]]
+id = "click"
+hook = "settings_click"
+hook_version = 1
+kind = "HEAD"
+helper = "click.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "mod_id", ty = "&str", value = "mod_id" },
+  { name = "button", ty = "usize", value = "button" },
+]
+
+# Once per frame: the game's state into the engine, the engine's messages into
+# chat.
+[[injection]]
+id = "frame"
+hook = "frame"
+hook_version = 1
+kind = "HEAD"
+helper = "frame.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "elapsed", ty = "std::time::Duration", value = "elapsed" },
+]
+
+# The inspect key, which the player can rebind in Controls.
+[[injection]]
+id = "key"
+hook = "key"
+hook_version = 1
+kind = "HEAD"
+helper = "key.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "key", ty = "&str", value = "key" },
+  { name = "pressed", ty = "bool", value = "pressed" },
+]
+
+# The first-person hand's own pose (API 369): the supported way to move a
+# hand. A Horizon build that calls this hook gets Punchy!'s pose here.
+[[injection]]
+id = "hand-pose"
+hook = "render_hand_pose"
+hook_version = 1
+kind = "HEAD"
+helper = "pose.rs"
+bindings = [
+  { name = "hand", ty = "horizon_client::first_person::Hand", value = "hand" },
+  { name = "x", ty = "&mut f32", value = "x" },
+  { name = "y", ty = "&mut f32", value = "y" },
+  { name = "z", ty = "&mut f32", value = "z" },
+  { name = "pitch", ty = "&mut f32", value = "pitch" },
+  { name = "yaw", ty = "&mut f32", value = "yaw" },
+  { name = "roll", ty = "&mut f32", value = "roll" },
+  { name = "scale", ty = "&mut f32", value = "scale" },
+]
+
+# ---------------------------------------------------------------------------
+# The same pose, for a build that does not call the hook
+#
+# The Android snapshot this bundle was written against defines
+# `native_render_hand_pose` and documents it, but nothing in its hand draw
+# calls it, so a bundle that only used the hook would animate nothing there.
+# These three injections put the same pose on the hand's matrix instead.
+# `render_hand_pose` sets a flag for the frame and `pose_matrix` stands down
+# when it sees it, so a build that wires the hook never gets the pose twice.
+#
+# They are raw targets, not hook points: a Horizon that renames
+# `hand_geometry`, `item_pose` or `player_arm_pose` fails this build with the
+# compiler's error, which is the point — the pose has to land somewhere.
+# ---------------------------------------------------------------------------
+
+# The first-person hand's own draw: its first line records which arm the main
+# hand is on, which the two below need to tell the hands apart.
+[[injection]]
+id = "hand-geometry"
+kind = "HEAD"
+target = "horizon_client::game::Game<'_>::hand_geometry"
+helper = "hand_geometry.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# The held item's matrix: the pose is composed in before the item's own pose.
+[[injection]]
+id = "item-pose"
+kind = "RETURN"
+target = "horizon_client::first_person::item_pose"
+helper = "item_pose.rs"
+bindings = [
+  { name = "left", ty = "bool", value = "left" },
+  { name = "value", ty = "glam::Mat4", value = "$value" },
+]
+
+# The empty arm's matrix, as above.
+[[injection]]
+id = "arm-pose"
+kind = "RETURN"
+target = "horizon_client::first_person::player_arm_pose"
+helper = "arm_pose.rs"
+bindings = [
+  { name = "left", ty = "bool", value = "left" },
+  { name = "value", ty = "glam::Mat4", value = "$value" },
+]

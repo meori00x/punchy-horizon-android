@@ -437,9 +437,9 @@ impl Control {
                 options, set, ..
             } => {
                 let options: &[&'static str] = options;
-                match options.iter().find(|option| *option == value) {
+                match options.iter().find(|option| **option == value) {
                     Some(option) => {
-                        set(settings, option);
+                        set(settings, *option);
                         Ok(())
                     }
                     None => Err(format!("`{value}` is not one of {}", options.join(", "))),
